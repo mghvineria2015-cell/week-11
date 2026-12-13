@@ -3,11 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#07090c">
+    <title>Last Hallway</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    
+    <main class="game" aria-label="Last Hallway horror game">
+        <canvas id="hallway" aria-label="A dark hallway with a figure in the distance"></canvas>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="hud" aria-live="polite">
+            <div class="hud-item">
+                <span class="hud-label">DISTANCE TO EXIT</span>
+                <div class="meter"><div id="progress-bar" class="meter-fill progress-fill"></div></div>
+                <span id="progress-text" class="hud-value">0%</span>
+            </div>
+            <div id="warning" class="warning">IT'S GETTING CLOSER</div>
+            <div class="hud-item stamina">
+                <span class="hud-label">BREATH</span>
+                <div class="meter"><div id="stamina-bar" class="meter-fill stamina-fill"></div></div>
+                <span id="stamina-text" class="hud-value">100%</span>
+            </div>
+        </div>
+        <div id="message" class="message">
+            <p class="eyebrow">DON'T LOOK BACK</p>
+            <h1>LAST HALLWAY</h1>
+            <p class="intro">Something is following you. The exit is somewhere ahead.</p>
+            <p class="controls"><kbd>W</kbd> Run <span>·</span> <kbd>A</kbd>/<kbd>D</kbd> Dodge <span>·</span> <kbd>S</kbd> Look back <span>·</span> <kbd>SPACE</kbd> Jump <span>·</span> <kbd>SHIFT</kbd> Sprint</p>
+            <button id="start-button" type="button">ENTER THE HALLWAY</button>
+        </div>
+        <div id="view-label" class="view-label">LOOKING BACK</div>
+        <div id="obstacle-message" class="obstacle-message">YOU STUMBLED!</div>
+        <div class="help">HOLD <kbd>W</kbd> RUN <span>·</span> <kbd>A</kbd>/<kbd>D</kbd> DODGE <span>·</span> HOLD <kbd>S</kbd> LOOK BACK <span>·</span> <kbd>SPACE</kbd> JUMP <span>·</span> <kbd>SHIFT</kbd> SPRINT</div>
+    </main>
 </body>
 </html>
