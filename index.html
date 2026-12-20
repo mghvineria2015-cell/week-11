@@ -12,11 +12,54 @@
     <main class="game" aria-label="Last Hallway horror game">
         <canvas id="hallway" aria-label="A dark hallway with a figure in the distance"></canvas>
         <div class="vignette" aria-hidden="true"></div>
+        <div id="level-picker" class="level-picker">
+            <button id="level-trigger" class="level-trigger" type="button" aria-expanded="false" aria-controls="level-menu">CHOOSE THE LEVEL</button>
+            <div id="level-menu" class="level-menu" hidden>
+                <button class="level-option" type="button" data-level="1" aria-pressed="true">LEVEL 1 - 7 OBSTACLES</button>
+                <button class="level-option" type="button" data-level="2" aria-pressed="false">LEVEL 2 - 10 OBSTACLES</button>
+                <button class="level-option" type="button" data-level="3" aria-pressed="false">LEVEL 3 - 14 OBSTACLES</button>
+                <button class="level-option" type="button" data-level="4" aria-pressed="false">LEVEL 4 - 18 OBSTACLES</button>
+                <button class="level-option" type="button" data-level="5" aria-pressed="false">LEVEL 5 - 24 OBSTACLES</button>
+            </div>
+        </div>
+        <div id="skin-picker" class="level-picker skin-picker">
+            <button id="skin-trigger" class="level-trigger" type="button" aria-expanded="false" aria-controls="skin-menu">SKINS</button>
+            <div id="skin-menu" class="level-menu skin-menu" hidden>
+                <button class="skin-option" type="button" data-skin="common" aria-pressed="false">
+                    <span class="skin-swatch common-swatch"></span>
+                    <span class="skin-name">YELLOW</span>
+                    <span class="skin-rarity common-rarity">COMMON</span>
+                </button>
+                <button class="skin-option" type="button" data-skin="rare" aria-pressed="false">
+                    <span class="skin-swatch rare-swatch"></span>
+                    <span class="skin-name">BLUE</span>
+                    <span class="skin-rarity rare-rarity">RARE</span>
+                </button>
+                <button class="skin-option" type="button" data-skin="epic" aria-pressed="false">
+                    <span class="skin-swatch epic-swatch"></span>
+                    <span class="skin-name">RED</span>
+                    <span class="skin-rarity epic-rarity">EPIC</span>
+                </button>
+                <button class="skin-option" type="button" data-skin="mythic" aria-pressed="false">
+                    <span class="skin-swatch mythic-swatch"></span>
+                    <span class="skin-name">GREEN</span>
+                    <span class="skin-rarity mythic-rarity">MYTHIC</span>
+                </button>
+                <button class="skin-option" type="button" data-skin="legendary" aria-pressed="false">
+                    <span class="skin-swatch legendary-swatch"></span>
+                    <span class="skin-name">GLITTER PURPLE</span>
+                    <span class="skin-rarity legendary-rarity">LEGENDARY</span>
+                </button>
+                <div id="skin-price" class="skin-price" aria-live="polite" hidden></div>
+                <button id="buy-skin-button" class="buy-skin-button" type="button" hidden>BUY</button>
+            </div>
+        </div>
         <div class="hud" aria-live="polite">
             <div class="hud-item">
                 <span class="hud-label">DISTANCE TO EXIT</span>
                 <div class="meter"><div id="progress-bar" class="meter-fill progress-fill"></div></div>
                 <span id="progress-text" class="hud-value">0%</span>
+                <span id="coin-count" class="coin-count">COINS 0/6</span>
             </div>
             <div id="warning" class="warning">IT'S GETTING CLOSER</div>
             <div class="hud-item stamina">
@@ -25,16 +68,21 @@
                 <span id="stamina-text" class="hud-value">100%</span>
             </div>
         </div>
+        <div id="coin-wallet-game" class="coin-wallet coin-wallet-game" aria-live="polite">COINS 0</div>
         <div id="message" class="message">
             <p class="eyebrow">DON'T LOOK BACK</p>
             <h1>LAST HALLWAY</h1>
             <p class="intro">Something is following you. The exit is somewhere ahead.</p>
-            <p class="controls"><kbd>W</kbd> Run <span>·</span> <kbd>A</kbd>/<kbd>D</kbd> Dodge <span>·</span> <kbd>S</kbd> Look back <span>·</span> <kbd>SPACE</kbd> Jump <span>·</span> <kbd>SHIFT</kbd> Sprint</p>
+            <p class="controls"><kbd>W</kbd> Run <span>·</span> <kbd>A</kbd>/<kbd>D</kbd> Move left/right <span>·</span> <kbd>S</kbd> Look back <span>·</span> <kbd>SPACE</kbd> Jump <span>·</span> <kbd>C</kbd> Crouch <span>·</span> <kbd>SHIFT</kbd> Sprint</p>
+            <div id="coin-wallet" class="coin-wallet" aria-live="polite">COINS 0</div>
             <button id="start-button" type="button">ENTER THE HALLWAY</button>
         </div>
         <div id="view-label" class="view-label">LOOKING BACK</div>
         <div id="obstacle-message" class="obstacle-message">YOU STUMBLED!</div>
-        <div class="help">HOLD <kbd>W</kbd> RUN <span>·</span> <kbd>A</kbd>/<kbd>D</kbd> DODGE <span>·</span> HOLD <kbd>S</kbd> LOOK BACK <span>·</span> <kbd>SPACE</kbd> JUMP <span>·</span> <kbd>SHIFT</kbd> SPRINT</div>
+        <div class="action-controls">
+            <button id="crouch-button" type="button" aria-pressed="false">CROUCH</button>
+        </div>
+        <div class="help">HOLD <kbd>W</kbd> RUN <span>·</span> HOLD <kbd>A</kbd>/<kbd>D</kbd> MOVE LEFT/RIGHT <span>·</span> HOLD <kbd>S</kbd> LOOK BACK <span>·</span> <kbd>SPACE</kbd> JUMP <span>·</span> <kbd>C</kbd> CROUCH <span>·</span> <kbd>SHIFT</kbd> SPRINT</div>
     </main>
 </body>
 </html>

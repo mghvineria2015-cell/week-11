@@ -29,6 +29,216 @@ body {
     background: #090b0e;
 }
 
+.level-picker {
+    position: absolute;
+    z-index: 3;
+    top: 24px;
+    right: 32px;
+    width: min(320px, calc((100vw - 96px) / 2));
+}
+
+.skin-picker {
+    top: 24px;
+    right: auto;
+    left: 32px;
+}
+
+.level-picker.open,
+.skin-picker.open {
+    z-index: 5;
+}
+
+.level-picker[hidden] {
+    display: none;
+}
+
+.level-trigger {
+    width: 100%;
+    padding: 18px 20px;
+    border-color: rgba(220, 213, 194, .28);
+    background: rgba(5, 7, 9, .82);
+    color: #e8e5de;
+    font-size: 14px;
+    text-align: left;
+}
+
+.level-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    display: grid;
+    width: 100%;
+    padding: 4px;
+    border: 1px solid rgba(220, 213, 194, .2);
+    background: rgba(5, 7, 9, .95);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+}
+
+.level-menu[hidden] {
+    display: none;
+}
+
+.level-option {
+    width: 100%;
+    padding: 15px 12px;
+    border: 0;
+    border-bottom: 1px solid rgba(220, 213, 194, .09);
+    background: transparent;
+    color: #aaa8a1;
+    font-size: 12px;
+    text-align: left;
+}
+
+.level-option:last-child {
+    border-bottom: 0;
+}
+
+.level-option:hover,
+.level-option[aria-pressed="true"] {
+    background: rgba(164, 142, 103, .16);
+    color: #e8e5de;
+}
+
+.skin-menu {
+    gap: 2px;
+}
+
+.coin-wallet {
+    width: fit-content;
+    min-width: 220px;
+    margin: 20px 0;
+    padding: 10px 8px;
+    border: 1px solid rgba(220, 213, 194, .18);
+    background: rgba(220, 213, 194, .06);
+    color: #e3bd5c;
+    font-size: 9px;
+    letter-spacing: .08em;
+    text-align: left;
+}
+
+.coin-wallet-game {
+    display: none;
+    position: absolute;
+    z-index: 2;
+    top: 96px;
+    left: 32px;
+    margin: 0;
+}
+
+.playing .coin-wallet-game {
+    display: block;
+}
+
+.skin-option {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 15px 12px;
+    border: 0;
+    background: transparent;
+    color: #c5c2ba;
+    text-align: left;
+}
+
+.skin-option:hover,
+.skin-option[aria-pressed="true"] {
+    background: rgba(164, 142, 103, .16);
+    color: #f0eee7;
+}
+
+.skin-swatch {
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 50%;
+    background: var(--skin-color);
+    box-shadow: 0 0 9px var(--skin-color);
+}
+
+.common-swatch {
+    --skin-color: #e6c334;
+}
+
+.rare-swatch {
+    --skin-color: #3987d6;
+}
+
+.epic-swatch {
+    --skin-color: #d83f43;
+}
+
+.mythic-swatch {
+    --skin-color: #2eaa68;
+}
+
+.legendary-swatch {
+    --skin-color: #a04be4;
+    background:
+        radial-gradient(circle at 30% 25%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 65%, #f8d7ff 0 1px, transparent 2px),
+        linear-gradient(135deg, #6e2bb8, #d276fa 48%, #7027b9);
+}
+
+.skin-name {
+    font-size: 12px;
+    letter-spacing: .08em;
+}
+
+.skin-rarity {
+    padding: 6px 8px;
+    border: 1px solid currentColor;
+    font-size: 12px;
+    letter-spacing: .07em;
+}
+
+.common-rarity {
+    color: #e6c334;
+}
+
+.rare-rarity {
+    color: #68aaff;
+}
+
+.epic-rarity {
+    color: #ff777b;
+}
+
+.mythic-rarity {
+    color: #5dde96;
+}
+
+.legendary-rarity {
+    color: #d99cff;
+}
+
+.skin-price {
+    padding: 9px 7px 5px;
+    border-top: 1px solid rgba(220, 213, 194, .18);
+    color: #eee5c6;
+    font-size: 9px;
+    letter-spacing: .1em;
+}
+
+.skin-price[hidden] {
+    display: none;
+}
+
+.buy-skin-button {
+    width: 100%;
+    margin-top: 2px;
+}
+
+.buy-skin-button[hidden] {
+    display: none;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
 #hallway,
 .vignette {
     position: absolute;
@@ -91,6 +301,14 @@ body {
     text-align: right;
 }
 
+.coin-count {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+    color: #e3bd5c;
+    font-size: 9px;
+    letter-spacing: .14em;
+}
+
 .meter {
     grid-column: 1 / -1;
     height: 3px;
@@ -147,12 +365,40 @@ body {
 }
 
 .obstacle-message {
-    bottom: 58px;
+    bottom: 104px;
     color: #d18073;
 }
 
 .obstacle-message.visible {
     opacity: 1;
+}
+
+.action-controls {
+    position: absolute;
+    z-index: 1;
+    right: 32px;
+    bottom: 54px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+}
+
+.playing .action-controls {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#crouch-button {
+    min-width: 128px;
+    border-color: rgba(195, 59, 43, .8);
+    background: rgba(21, 13, 12, .84);
+    color: #e8c5bb;
+}
+
+#crouch-button:hover,
+#crouch-button.active {
+    background: #8e3e32;
+    color: #fff3e8;
 }
 
 @keyframes warning-pulse {
@@ -164,8 +410,9 @@ body {
     z-index: 2;
     top: 50%;
     left: 50%;
-    width: min(520px, calc(100% - 40px));
-    padding: 38px 28px;
+    width: min(680px, calc(100% - 32px));
+    min-height: 400px;
+    padding: 54px 44px;
     transform: translate(-50%, -50%);
     text-align: center;
     background: rgba(5, 7, 9, .74);
@@ -238,6 +485,11 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
+.home-button {
+    display: block;
+    margin: 14px auto 0;
+}
+
 .help {
     position: absolute;
     z-index: 1;
@@ -255,6 +507,18 @@ button:focus-visible {
 }
 
 @media (max-width: 540px) {
+    .level-picker {
+        top: 14px;
+        right: 14px;
+        width: min(320px, calc(100vw - 28px));
+    }
+
+    .skin-picker {
+        top: 82px;
+        right: auto;
+        left: 14px;
+    }
+
     .hud {
         top: 18px;
         left: 18px;
@@ -263,6 +527,11 @@ button:focus-visible {
 
     .hud-item {
         width: 35vw;
+    }
+
+    .coin-wallet-game {
+        top: 96px;
+        left: 14px;
     }
 
     .warning {
@@ -276,8 +545,19 @@ button:focus-visible {
         top: 76px;
     }
 
+    .action-controls {
+        right: 14px;
+        bottom: 60px;
+    }
+
+    .obstacle-message {
+        bottom: 112px;
+    }
+
     .message {
-        padding: 30px 18px;
+        width: calc(100% - 24px);
+        min-height: 350px;
+        padding: 36px 20px;
     }
 
     .intro {
